@@ -8,7 +8,7 @@ import type { PreferenceSection } from "@/types/preferences";
 export const preferenceSections: PreferenceSection[] = [
   {
     items: [
-      { title: "I'm interested in", value: "Women" },
+      { title: "I'm interested in", value: "Women", route: "/interested-in" },
       { title: "Age range", value: "18-60+" },
     ],
   },
@@ -22,3 +22,8 @@ export const preferenceSections: PreferenceSection[] = [
     ],
   },
 ];
+
+/** Options du select « I'm interested in » (sheet). */
+export const interestedInOptions = ["Men", "Women", "Both"] as const;
+
+export type InterestedIn = (typeof interestedInOptions)[number];

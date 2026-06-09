@@ -1,56 +1,50 @@
-# Welcome to your Expo app 👋
+# BPM — Test technique feed
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Salut Clément 👋
 
-## Get started
+Voici le test autour du feed bpm. Le feed est réalisé **100% en front avec des
+données en dur**, et l'app est directement exécutable dans **Expo Go** (pas de dev build).
 
-1. Install dependencies
+## Remarques
 
+- **Expo Go uniquement** : pour que tu puisses tester en scannant le QR code sans build
+  natif, je me suis volontairement limité aux libs incluses dans Expo Go SDK 54 — pas de
+  NativeWind ni de bottom-sheet par exemple. Le styling est en `StyleSheet` avec un theme
+  centralisé.
+- **Feed piloté par les données** : chaque profil est un tableau de blocs typés
+  (photo, activité, prompt, stats…) rendus dynamiquement. Ajouter/réordonner du contenu =
+  modifier les données, pas l'UI.
+- **Animations** : l'animation de **pass** est faite d'après l'app. Pour le **like**, mon
+  compte étant bloqué sur bpm je n'ai pas pu y accéder, donc j'ai dupliqué celle de pass
+  (sans la modal intermédiaire, comme demandé).
+- **Filtres** : écran Preferences en modal, avec l'UI fonctionnelle (non branchée à la
+  logique, comme convenu).
+- **Bonus** : React Query est utilisé même pour le mock (mêmes états loading/error/success),
+  pour pouvoir brancher un vrai backend plus tard sans toucher à l'UI.
+
+## Installation & lancement
+
+1. **Installer Expo Go** sur ton téléphone :
+   [iOS (App Store)](https://apps.apple.com/app/expo-go/id982107779) ·
+   [Android (Play Store)](https://play.google.com/store/apps/details?id=host.exp.exponent)
+
+2. **Installer les dépendances** :
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. **Démarrer le serveur** :
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. **Scanner le QR code** affiché dans le terminal :
+   - iOS → avec l'app **Appareil photo**
+   - Android → avec le scanner intégré à **Expo Go**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+L'app s'ouvre alors dans Expo Go. (Simulateur iOS : `npm run ios` · émulateur Android : `npm run android`.)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Doc technique plus détaillée (architecture, conventions) dans `CLAUDE.md`.
+Dispo sur WhatsApp si tu as des questions !

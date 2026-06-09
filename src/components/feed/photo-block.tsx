@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { BlurView } from "expo-blur";
 import { Image } from "expo-image";
 import { StyleSheet, View } from "react-native";
 
@@ -30,11 +31,10 @@ export function PhotoBlock({
         style={styles.image}
         contentFit="cover"
         transition={250}
-        blurRadius={isPrivate ? 95 : 0}
       />
 
       {isPrivate && (
-        <View style={styles.overlay}>
+        <BlurView intensity={80} tint="dark" style={styles.overlay}>
           <Ionicons name="eye-off-outline" size={36} color={Colors.text} />
           <Text variant="h2" style={styles.center}>
             {unlockTitle}
@@ -45,7 +45,7 @@ export function PhotoBlock({
             </Text>
           )}
           <Button title="Add a photo" variant="primary" pill style={styles.cta} />
-        </View>
+        </BlurView>
       )}
     </View>
   );
@@ -70,7 +70,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: Spacing.sm,
     paddingHorizontal: Spacing.xl,
-    backgroundColor: "rgba(10,10,12,0.55)",
+    // Léger scrim au-dessus du BlurView pour le contraste du texte (le flou +
+    // tint "dark" assombrit déjà ; pas besoin d'un voile opaque).
+    backgroundColor: "rgba(10,10,12,0.2)",
+    overflow: "hidden",
   },
   center: {
     textAlign: "center",

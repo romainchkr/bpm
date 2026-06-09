@@ -3,7 +3,8 @@ import { Fragment } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { PreferenceRow, PreferencesHeader } from "@/components/preferences";
+import { PreferenceRow } from "@/components/preferences";
+import { SheetHeader } from "@/components/ui";
 import { Text } from "@/components/ui/text";
 import { Colors, Spacing } from "@/constants/theme";
 import { preferenceSections } from "@/lib/preferences-data";
@@ -18,7 +19,7 @@ export default function PreferencesScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <PreferencesHeader onClose={() => router.back()} />
+      <SheetHeader title="Preferences" onClose={() => router.back()} />
 
       <ScrollView
         contentContainerStyle={styles.scroll}
@@ -32,9 +33,16 @@ export default function PreferencesScreen() {
               </Text>
             )}
 
-            {section.items.map((item) => (
-              <PreferenceRow key={item.title} {...item} />
-            ))}
+            {section.items.map((item) => {
+              const { route } = item;
+              return (
+                <PreferenceRow
+                  key={item.title}
+                  {...item}
+                  onPress={route ? () => router.push(route) : undefined}
+                />
+              );
+            })}
           </Fragment>
         ))}
       </ScrollView>

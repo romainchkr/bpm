@@ -1,3 +1,5 @@
+import type { Href } from "expo-router";
+
 /**
  * Modèle des réglages de l'écran « Preferences » (modal de filtres).
  * Comme le feed, l'écran est piloté par les données : on ajoute/réordonne une
@@ -11,6 +13,8 @@ export interface PreferenceItem {
   value: string;
   /** Réglage verrouillé : affiche un cadenas au lieu du chevron, non cliquable. */
   locked?: boolean;
+  /** Route ouverte au tap (ex. la sheet "/interested-in"). Sans route → non navigable. */
+  route?: Href;
 }
 
 export interface PreferenceSection {

@@ -8,9 +8,9 @@ import {
 
 import { PressableScale } from "@/components/ui/pressable-scale";
 import { Text } from "@/components/ui/text";
-import { Colors, Radius, Spacing } from "@/constants/theme";
+import { Colors, Radius, Spacing, type TextVariant } from "@/constants/theme";
 
-type Variant = "primary" | "outline" | "ghost" | "subtle";
+type Variant = "primary" | "white" | "outline" | "ghost" | "subtle";
 type Size = "sm" | "md";
 
 interface ButtonProps extends Omit<PressableProps, "style"> {
@@ -22,11 +22,14 @@ interface ButtonProps extends Omit<PressableProps, "style"> {
   /** Coins entièrement arrondis (pill) au lieu du rayon de carte par défaut. */
   pill?: boolean;
   loading?: boolean;
+  /** Override de la typo du label (sinon dérivée de `size`). */
+  textVariant?: TextVariant;
   style?: StyleProp<ViewStyle>;
 }
 
 const LABEL_COLOR: Record<Variant, string> = {
   primary: Colors.onLight,
+  white: Colors.onLight,
   outline: Colors.accent,
   ghost: Colors.accent,
   subtle: Colors.textSecondary,
@@ -43,6 +46,7 @@ export function Button({
   fullWidth = false,
   pill = false,
   loading = false,
+  textVariant,
   disabled,
   onPress,
   style,
@@ -50,6 +54,7 @@ export function Button({
 }: ButtonProps) {
   const isDisabled = disabled || loading;
   const labelColor = LABEL_COLOR[variant];
+  const labelVariant = textVariant ?? (size === "sm" ? "bodySm" : "button");
 
   return (
     <PressableScale
@@ -70,7 +75,7 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={labelColor} />
       ) : (
-        <Text variant={size === "sm" ? "bodySm" : "button"} color={labelColor}>
+        <Text variant={labelVariant} color={labelColor}>
           {title}
         </Text>
       )}
@@ -96,6 +101,9 @@ const styles = StyleSheet.create({
   },
   primary: {
     backgroundColor: Colors.accent,
+  },
+  white: {
+    backgroundColor: Colors.white,
   },
   outline: {
     backgroundColor: "transparent",
